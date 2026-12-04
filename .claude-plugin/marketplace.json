@@ -1,0 +1,15 @@
+{
+  "name": "batirarabais",
+  "owner": {
+    "name": "Bâtir à Rabais",
+    "url": "https://batirarabais.ca"
+  },
+  "description": "Official Bâtir à Rabais (Buildsavr) agent tools: building material prices in Quebec.",
+  "plugins": [
+    {
+      "name": "batirarabais",
+      "source": "./",
+      "description": "Building material prices in Quebec, store by store (MCP server + skills)."
+    }
+  ]
+}

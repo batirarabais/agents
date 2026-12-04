@@ -1,0 +1,20 @@
+{
+  "name": "batirarabais",
+  "version": "1.0.0",
+  "description": "Compare building material prices at Quebec hardware stores, store by store: the official Bâtir à Rabais (Buildsavr) MCP server and skills.",
+  "author": {
+    "name": "Bâtir à Rabais",
+    "url": "https://batirarabais.ca"
+  },
+  "homepage": "https://batirarabais.ca/mcp",
+  "repository": "https://github.com/batirarabais/agents",
+  "license": "MIT",
+  "keywords": [
+    "construction",
+    "building-materials",
+    "prices",
+    "quebec",
+    "mcp",
+    "hardware-store"
+  ]
+}

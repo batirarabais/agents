@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "batirarabais": {
+      "type": "http",
+      "url": "https://batirarabais.ca/api/mcp"
+    }
+  }
+}
