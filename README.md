@@ -15,10 +15,10 @@ Setup for Claude, ChatGPT, Cursor and other clients: https://batirarabais.ca/mcp
 | Tool | Cost | What it does |
 |---|---|---|
 | `search_materials` | free | Finds a product in the catalog, returns its `canonical_id` |
-| `compare_prices` | 1 comparison | The price at each retailer, cheapest first |
-| `browse_vitrine` | 1 comparison per showroom category per period | Browses tile, vanities, faucets… with filters |
+| `compare_prices` | 1 credit | The price at each retailer, cheapest first |
+| `browse_vitrine` | 1 credit, then 1 per new filter or batch of 100 models | Browses tile, vanities, faucets… with filters |
 | `retailers_near` | free | Retailers with a store near a postal code |
-| `my_quota` | free | Plan and comparisons left |
+| `my_quota` | free | Plan and credits left |
 
 ## Claude Code plugin
 

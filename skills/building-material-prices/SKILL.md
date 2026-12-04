@@ -20,14 +20,15 @@ Buildsavr compares building material prices across hardware stores, store by sto
 
 ## How to use it
 - Official MCP server (Streamable HTTP, OAuth 2.1): https://buildsavr.com/api/mcp. The person signs in with their account, no key to copy. Setup for each assistant: https://buildsavr.com/mcp
-- Flow: `search_materials` to find the product's `canonical_id`, then `compare_prices` for a comparable product, or `browse_vitrine` for a showroom category (tile, vanities, faucets…). `retailers_near` lists the stores around a postal code, `my_quota` returns the comparisons left.
+- Flow: `search_materials` to find the product's `canonical_id`, then `compare_prices` for a comparable product, or `browse_vitrine` for a showroom category (tile, vanities, faucets…). `retailers_near` lists the stores around a postal code, `my_quota` returns the credits left.
 - In a WebMCP-capable browser, the site's pages also register tools that need no sign-in: `search_materials`, `retailers_near`, `open_product_page`, `open_catalogue_search`. They return no prices.
 - Public product pages give the price range and which retailers carry a product, not each retailer's price. That needs the connector or the app.
 
 ## What it costs
 - `search_materials`, `retailers_near` and `my_quota` are free and unlimited.
-- Each `compare_prices` call uses 1 comparison from the person's plan, even for a product already seen. Call it as soon as they want a price, and do not call it again for a product already compared in the conversation.
-- `browse_vitrine` with prices costs 1 comparison on the first call for a showroom category. Its filters and pages are then free for the period.
+- Each `compare_prices` call uses 1 credit from the person's plan, even for a product already seen. Call it as soon as they want a price, and do not call it again for a product already compared in the conversation.
+- `browse_vitrine` with prices costs 1 credit on the first call for a showroom category, then 1 per new filter and per batch of 100 models. Seeing what was already paid for the same day is free.
+- On an older plan, a credit is called a comparison and showroom filters are free for the period. `my_quota` says which (`credits_mode`).
 - A free account is enough to start. Plans are in pricing.md.
 
 ## Rules

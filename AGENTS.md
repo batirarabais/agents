@@ -15,14 +15,15 @@
 
 ## Comment s’en servir
 - Serveur MCP officiel (Streamable HTTP, OAuth 2.1) : https://batirarabais.ca/api/mcp. La personne se connecte avec son compte, aucune clé à copier. Pas-à-pas pour chaque assistant : https://batirarabais.ca/mcp
-- Marche à suivre : `search_materials` trouve le `canonical_id` du produit. Ensuite, `compare_prices` pour un produit comparable, ou `browse_vitrine` pour une vitrine (céramique, vanités, robinets…). `retailers_near` liste les magasins autour d’un code postal, `my_quota` donne les comparaisons qui restent.
+- Marche à suivre : `search_materials` trouve le `canonical_id` du produit. Ensuite, `compare_prices` pour un produit comparable, ou `browse_vitrine` pour une vitrine (céramique, vanités, robinets…). `retailers_near` liste les magasins autour d’un code postal, `my_quota` donne les crédits qui restent.
 - Dans un navigateur compatible WebMCP, les pages du site enregistrent aussi des outils sans connexion : `search_materials`, `retailers_near`, `open_product_page`, `open_catalogue_search`. Ils ne donnent aucun prix.
 - Les fiches produits publiques donnent la fourchette de prix et les détaillants qui portent le produit, pas le prix de chaque détaillant. Pour celui-là, il faut le connecteur ou l’app.
 
 ## Ce que ça coûte
 - `search_materials`, `retailers_near` et `my_quota` sont gratuits et illimités.
-- Chaque appel à `compare_prices` consomme 1 comparaison du forfait de la personne, même pour un produit déjà vu. Appelez-le dès qu’elle veut un prix, sans le rappeler pour un produit déjà comparé dans la conversation.
-- `browse_vitrine` avec les prix coûte 1 comparaison au premier appel sur une vitrine. Ses filtres et ses pages sont ensuite gratuits pour la période.
+- Chaque appel à `compare_prices` coûte 1 crédit du forfait de la personne, même pour un produit déjà vu. Appelez-le dès qu’elle veut un prix, sans le rappeler pour un produit déjà comparé dans la conversation.
+- `browse_vitrine` avec les prix coûte 1 crédit au premier appel sur une vitrine, puis 1 par nouveau filtre et par tranche de 100 modèles. Revoir ce qui est déjà payé le même jour est gratuit.
+- Sur un forfait plus ancien, le crédit s’appelle une comparaison et les filtres d’une vitrine sont gratuits pour la période. `my_quota` dit lequel (`credits_mode`).
 - Un compte gratuit suffit pour commencer. Les forfaits sont dans le fichier pricing.md.
 
 ## Règles
