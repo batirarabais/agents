@@ -37,7 +37,7 @@
 ## Fichiers pour les agents
 - [llms.txt](https://batirarabais.ca/llms.txt): l’index du site pour les modèles de langue
 - [API pour développeurs](https://batirarabais.ca/developers): nos prix dans votre logiciel, avec une clé
-- [SDK npm](https://www.npmjs.com/package/batirarabais): le SDK officiel pour JavaScript et TypeScript
+- [SDK npm](https://github.com/batirarabais/agents/tree/main/sdk): le SDK officiel pour JavaScript et TypeScript
 - [llms-full.txt](https://batirarabais.ca/llms-full.txt): le même index avec toutes les réponses de la FAQ et toutes les pages
 - [pricing.md](https://batirarabais.ca/pricing.md): les forfaits et leurs limites, en Markdown
 - [ard.json](https://batirarabais.ca/.well-known/ard.json): le catalogue de nos ressources pour agents (format ARD)
