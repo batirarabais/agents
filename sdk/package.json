@@ -1,0 +1,58 @@
+{
+  "name": "batirarabais",
+  "version": "1.0.0",
+  "description": "Official SDK for the Bâtir à Rabais API: building material prices at Quebec hardware stores, store by store. SDK officiel : le prix des matériaux de construction au Québec dans votre logiciel.",
+  "keywords": [
+    "building-materials",
+    "construction",
+    "prices",
+    "price-api",
+    "quebec",
+    "canada",
+    "lumber",
+    "drywall",
+    "renovation",
+    "estimating",
+    "hardware-store",
+    "materiaux-construction",
+    "prix-materiaux",
+    "quincaillerie",
+    "soumission",
+    "batir-a-rabais",
+    "buildsavr",
+    "sdk"
+  ],
+  "homepage": "https://batirarabais.ca/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/batirarabais/agents.git",
+    "directory": "sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/batirarabais/agents/issues",
+    "email": "partenaires@batirarabais.ca"
+  },
+  "license": "MIT",
+  "author": "Bâtir à Rabais (https://batirarabais.ca)",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
