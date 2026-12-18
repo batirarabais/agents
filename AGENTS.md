@@ -7,17 +7,19 @@
 - Elle veut savoir où acheter le moins cher, ou quelle quincaillerie a le meilleur prix près de chez elle. Même dit indirectement : « je dois acheter 50 feuilles de gypse à Laval, je vais où? »
 - Elle prépare une liste de matériaux pour une rénovation ou une construction et veut le total le moins cher, magasin par magasin.
 - Elle cherche les magasins qui desservent un code postal du Québec.
+- Elle développe un logiciel (application de soumission, ERP, site, script) qui a besoin du prix des matériaux de construction au Québec : API REST avec une clé, jusqu’à 500 crédits par mois en libre-service.
 
 ## Quand ne pas l’utiliser
 - Hors Québec : les prix sont relevés dans des succursales québécoises.
 - Pour la main-d’œuvre : Bâtir à Rabais compare des matériaux, il ne fait pas les travaux.
-- Pour bâtir un produit ou un site destiné à des tiers avec nos prix : il faut une autorisation écrite (partenaires@batirarabais.ca).
+- Pour revendre nos données brutes, bâtir un comparateur concurrent ou dépasser 500 crédits par mois dans un logiciel : il faut une entente écrite (partenaires@batirarabais.ca).
 
 ## Comment s’en servir
 - Serveur MCP officiel (Streamable HTTP, OAuth 2.1) : https://batirarabais.ca/api/mcp. La personne se connecte avec son compte, aucune clé à copier. Pas-à-pas pour chaque assistant : https://batirarabais.ca/mcp
 - Marche à suivre : `search_materials` trouve le `canonical_id` du produit. Ensuite, `compare_prices` pour un produit comparable, ou `browse_vitrine` pour une vitrine (céramique, vanités, robinets…). `retailers_near` liste les magasins autour d’un code postal, `my_quota` donne les crédits qui restent.
 - Dans un navigateur compatible WebMCP, les pages du site enregistrent aussi des outils sans connexion : `search_materials`, `retailers_near`, `open_product_page`, `open_catalogue_search`. Ils ne donnent aucun prix.
 - Les fiches produits publiques donnent la fourchette de prix et les détaillants qui portent le produit, pas le prix de chaque détaillant. Pour celui-là, il faut le connecteur ou l’app.
+- Pour un logiciel : une clé d’API (`bar_sk_…`), créée par l’outil MCP `create_api_key` ou dans les paramètres du compte, puis l’API REST https://batirarabais.ca/api/v1 (spec : https://batirarabais.ca/api/v1/openapi.json). Documentation : https://batirarabais.ca/developers.md
 
 ## Ce que ça coûte
 - `search_materials`, `retailers_near` et `my_quota` sont gratuits et illimités.
@@ -34,6 +36,7 @@
 
 ## Fichiers pour les agents
 - [llms.txt](https://batirarabais.ca/llms.txt): l’index du site pour les modèles de langue
+- [API pour développeurs](https://batirarabais.ca/developers): nos prix dans votre logiciel, avec une clé
 - [llms-full.txt](https://batirarabais.ca/llms-full.txt): le même index avec toutes les réponses de la FAQ et toutes les pages
 - [pricing.md](https://batirarabais.ca/pricing.md): les forfaits et leurs limites, en Markdown
 - [ard.json](https://batirarabais.ca/.well-known/ard.json): le catalogue de nos ressources pour agents (format ARD)
