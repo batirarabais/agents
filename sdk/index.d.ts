@@ -186,10 +186,22 @@ export interface CreditsResult {
   [field: string]: unknown;
 }
 
+export interface RequestOptions {
+  /**
+   * Send the same key again to retry safely: the API replays its first answer
+   * for 24 hours, without charging. One key per request, a UUID for example.
+   */
+  idempotencyKey?: string;
+}
+
 export class BatirARabaisError extends Error {
+  constructor(
+    message: string,
+    options?: { status?: number; code?: string; details?: Record<string, unknown>; retryAfter?: number | null; cause?: unknown },
+  );
   /** HTTP status, 0 when there was no response. */
   status: number;
-  /** quota_exceeded, product_not_found, use_browse_vitrine, rate_limited, invalid_parameters, timeout… */
+  /** quota_exceeded, product_not_found, use_browse_vitrine, rate_limited, invalid_parameters, idempotency_key_reused, timeout… */
   code: string;
   /** The other fields of the error. */
   details: Record<string, unknown>;
@@ -203,9 +215,9 @@ export class BatirARabais {
   /** Find a product in the catalog. Free, returns no price. */
   searchMaterials(params: SearchMaterialsParams): Promise<SearchMaterialsResult>;
   /** The price at each retailer, cheapest first. 1 credit per call. */
-  comparePrices(params: ComparePricesParams): Promise<ComparePricesResult>;
+  comparePrices(params: ComparePricesParams, options?: RequestOptions): Promise<ComparePricesResult>;
   /** Browse a showroom category (tile, vanities, faucets). Uses credits, unless with_prices is false. */
-  browseVitrine(params: BrowseVitrineParams): Promise<BrowseVitrineResult>;
+  browseVitrine(params: BrowseVitrineParams, options?: RequestOptions): Promise<BrowseVitrineResult>;
   /** Retailers with a store around a point. Free. */
   retailersNear(params: RetailersNearParams): Promise<RetailersNearResult>;
   /** Plan and credits left. Free. */

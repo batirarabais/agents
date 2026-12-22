@@ -3,7 +3,9 @@
  * Server-side only: the API refuses calls made from a browser.
  *
  * No automatic retry, on purpose: comparePrices() and browseVitrine() use
- * credits, and a blind retry could pay twice for the same answer.
+ * credits, and a blind retry could pay twice for the same answer. To retry
+ * safely, pass the same { idempotencyKey } again: the API replays its first
+ * answer without charging.
  */
 
 const DEFAULT_BASE_URL = 'https://batirarabais.ca/api/v1';
@@ -58,13 +60,13 @@ export class BatirARabais {
   }
 
   /** The price at each retailer, cheapest first. 1 credit per call. */
-  comparePrices(params) {
-    return this.#request('POST', '/prices/compare', params);
+  comparePrices(params, options) {
+    return this.#request('POST', '/prices/compare', params, options);
   }
 
   /** Browse a showroom category (tile, vanities, faucets). Uses credits, unless with_prices is false. */
-  browseVitrine(params) {
-    return this.#request('POST', '/vitrines/browse', params);
+  browseVitrine(params, options) {
+    return this.#request('POST', '/vitrines/browse', params, options);
   }
 
   /** Retailers with a store around a point. Free. */
@@ -77,7 +79,7 @@ export class BatirARabais {
     return this.#request('GET', '/credits');
   }
 
-  async #request(method, path, params = {}) {
+  async #request(method, path, params = {}, options = {}) {
     let url = this.#baseUrl + path;
     const init = {
       method,
@@ -92,6 +94,7 @@ export class BatirARabais {
       if (query.toString()) url += `?${query}`;
     } else {
       init.headers['Content-Type'] = 'application/json';
+      if (options?.idempotencyKey !== undefined) init.headers['Idempotency-Key'] = String(options.idempotencyKey);
       init.body = JSON.stringify(params);
     }
 

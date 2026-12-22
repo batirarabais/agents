@@ -21,6 +21,18 @@ const best = retailers.find((r) => r.is_cheapest);
 console.log(`${best.retailer_name}: $${best.price_cad}`);
 ```
 
+## Command line
+
+```bash
+export BATIRARABAIS_API_KEY=bar_sk_...
+npx batirarabais search "gypse 1/2 4x8"        # free
+npx batirarabais prices DRYWALL-1-2-4X8        # 1 credit
+npx batirarabais near "J0K 2T0" --radius 30    # free
+npx batirarabais credits                       # free
+```
+
+Add `--json` for the raw response. `npx batirarabais help` lists everything.
+
 No dependencies. TypeScript types included. Node 18 or later, ES module. Server-side only: the API refuses calls made from a browser.
 
 ## Get a key
@@ -61,6 +73,18 @@ try {
 
 `status`, `code`, `message`, `details`, and `retryAfter` on a 429. The SDK never retries by itself, because a price costs a credit.
 
+To retry safely, send the same idempotency key again: the API replays its first answer for 24 hours, without charging.
+
+```js
+import { randomUUID } from 'node:crypto';
+
+const idempotencyKey = randomUUID();
+const prices = await bar.comparePrices({ canonical_id }, { idempotencyKey });
+// Network error? Same call, same key: no second credit.
+```
+
+Every response carries `RateLimit-Policy`, `RateLimit` and `X-RateLimit-Remaining`: the calls left today.
+
 ## What is allowed
 
 Showing our prices in your own software, for you or your customers, up to 500 credits a month. Past that, write to partenaires@batirarabais.ca. Reselling the raw data, building a derived price database, training a model or building a competing comparison service requires a written agreement. [Terms](https://batirarabais.ca/conditions#mcp).
@@ -72,5 +96,7 @@ Le SDK officiel de l'API Bâtir à Rabais : le prix des matériaux de constructi
 1. `npm install batirarabais`
 2. Créez une clé dans vos [paramètres](https://batirarabais.ca/app/parametres#cles-api) et mettez-la dans `BATIRARABAIS_API_KEY`.
 3. Cherchez un produit avec `searchMaterials` (gratuit), puis lisez ses prix avec `comparePrices` (1 crédit).
+
+En ligne de commande : `npx batirarabais search "gypse 1/2"`, puis `npx batirarabais prices <canonical_id>`.
 
 Un compte gratuit donne 10 crédits par mois, de quoi bâtir et tester. Ensuite, ça prend un [forfait](https://batirarabais.ca/tarifs), jusqu'à 500 crédits par mois en libre-service. Au-delà, écrivez à partenaires@batirarabais.ca. Documentation complète : https://batirarabais.ca/developers.
